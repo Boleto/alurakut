@@ -4,7 +4,7 @@ import NextLink from 'next/link';
 import nookies from 'nookies';
 import {useRouter} from "next/router";
 
-const BASE_URL = 'http://alurakut.vercel.app';
+const BASE_URL = 'https://alurakut.vercel.app';
 const v = '1';
 
 
