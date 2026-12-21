@@ -19,7 +19,7 @@
     "datocms-client": "^3.4.11"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "license": "MIT"
 }
