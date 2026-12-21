@@ -240,25 +240,35 @@ export default function Home(props) {
   )
 }
 
-export async function getServerSideProps(context){
-  const cookies = nookies.get(context)
+export async function getServerSideProps(context) {
+  const cookies = nookies.get(context);
   const token = cookies.USER_TOKEN;
-  const { isAuthenticated } = await fetch('https://alurakut.vercel.app/api/auth', {
-    headers: {
-        Authorization: token
-      }
-  })
-  .then((resposta) => resposta.json())
 
-  if(!isAuthenticated) {
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
-      }
-    }
+  if (!token) {
+    return { redirect: { destination: '/login', permanent: false } };
   }
 
+  try {
+    const res = await fetch('https://alurakut.vercel.app/api/auth', {
+      headers: { Authorization: token },
+    });
+    const data = res.ok ? await res.json() : { isAuthenticated: false };
+
+    if (!data.isAuthenticated) {
+      return { redirect: { destination: '/login', permanent: false } };
+    }
+
+    const decoded = jwt.decode(token);
+    const githubUser = decoded?.githubUser;
+    if (!githubUser) {
+      return { redirect: { destination: '/login', permanent: false } };
+    }
+
+    return { props: { githubUser } };
+  } catch {
+    return { redirect: { destination: '/login', permanent: false } };
+  }
+}
 
   const {githubUser} = jwt.decode(token)
 
